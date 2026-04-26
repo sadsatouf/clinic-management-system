@@ -1,0 +1,102 @@
+appId: com.clinic.management.app
+productName: Clinic Management System
+copyright: Copyright © 2025
+
+directories:
+  output: dist
+  buildResources: assets
+
+asar: true
+
+# ═══════════════════════════════════════════════════════════
+# app.asar contents — Electron main process + Express API
+# ═══════════════════════════════════════════════════════════
+files:
+  - "build/electron/**/*"
+  - "build/server/**/*"
+  - "node_modules/**/*"
+  - "data/**/*"
+  - "package.json"
+  # ── Do NOT include .next here (it goes in extraResources) ──
+  # ── Exclude: docs/tests ──
+  - "!node_modules/*/{CHANGELOG.md,README.md,readme.md,LICENSE,license}"
+  - "!node_modules/*/{test,__tests__,tests,powered-test,example,examples,docs}"
+  - "!node_modules/.cache"
+  # ── Exclude: native modules not needed at runtime ──
+  - "!node_modules/.prisma/**"
+  - "!node_modules/@prisma/**"
+  - "!node_modules/prisma/**"
+  - "!node_modules/sharp/**"
+  - "!node_modules/@img/**"
+  - "!node_modules/@swc/**"
+  - "!node_modules/@next/swc*/**"
+  - "!node_modules/lightningcss*/**"
+  - "!node_modules/@tailwindcss/oxide*/**"
+  - "!node_modules/@unrs/**"
+  - "!node_modules/@parcel/watcher*/**"
+  - "!node_modules/fsevents/**"
+  - "!node_modules/iconv-corefoundation/**"
+  # ── Exclude: source files ──
+  - "!**/*.ts"
+  - "!**/*.ts.map"
+  - "!**/*.map"
+  - "!**/*.d.ts"
+
+# ═══════════════════════════════════════════════════════════
+# asarUnpack: extracted next to app.asar on disk
+# ═══════════════════════════════════════════════════════════
+asarUnpack:
+  - "**/*.node"
+  - "**/better-sqlite3/**"
+
+# ═══════════════════════════════════════════════════════════
+# extraResources: copied OUTSIDE app directory entirely
+# Accessible at runtime via: process.resourcesPath
+# ═══════════════════════════════════════════════════════════
+extraResources:
+  - from: "assets/"
+    to: "assets/"
+    filter: ["**/*"]
+  - from: "data/"
+    to: "data/"
+    filter: ["**/*"]
+  # ── Next.js standalone server (MUST be outside asar) ──
+  - from: ".next/standalone/"
+    to: "nextjs-standalone/"
+    filter: ["**/*"]
+  # ── Production environment variables ──
+  - from: ".env.production"
+    to: ".env"
+
+# ═══════════════════════════════════════════════════════════
+# Windows
+# ═══════════════════════════════════════════════════════════
+win:
+  target:
+    - target: nsis
+      arch: [x64]
+  icon: assets/icon.ico
+  requestedExecutionLevel: asInvoker
+  artifactName: "ClinicManagement-Setup-${version}.${ext}"
+
+nsis:
+  oneClick: true
+  perMachine: false
+  createDesktopShortcut: true
+  createStartMenuShortcut: true
+  shortcutName: "Clinic System"
+  installerIcon: assets/icon.ico
+  uninstallerIcon: assets/icon.ico
+  installerHeaderIcon: assets/icon.ico
+  deleteAppDataOnUninstall: false
+  artifactName: "ClinicManagement-Setup-${version}.${ext}"
+  # Custom NSIS script to force-kill old process before install
+  include: "assets/installer.nsh"
+
+publish:
+  provider: github
+  owner: sadsatouf
+  repo: clinic-management-system
+  private: false
+buildDependenciesFromSource: false
+npmRebuild: true
