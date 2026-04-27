@@ -209,7 +209,7 @@ export function InvoiceForm({
 
             {/* Due Date */}
             <div>
-              <label className="block text-xs font-medium text-[var(--text-secondary)] mb-1">تاريخ الاستحقاق</label>
+              <label className="block text-xs font-medium text-[var(--text-secondary)] mb-1">تاريخ الاستحقاق <span className="text-gray-400 text-xs font-normal">(اختياري)</span></label>
               <input type="date" value={dueDate} onChange={e => setDueDate(e.target.value)}
                 className="w-full px-3 py-2 border border-[var(--border)] rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-[var(--primary)]" dir="ltr" />
             </div>
@@ -300,7 +300,7 @@ export function InvoiceForm({
           <h3 className="text-sm font-semibold">الخصم والضريبة</h3>
           <div className="grid grid-cols-2 gap-3">
             <div>
-              <label className="block text-xs font-medium text-[var(--text-secondary)] mb-1">نوع الخصم</label>
+              <label className="block text-xs font-medium text-[var(--text-secondary)] mb-1">نوع الخصم <span className="text-gray-400 text-xs font-normal">(اختياري)</span></label>
               <select value={discountType} onChange={e => setDiscountType(e.target.value as '' | 'PERCENTAGE' | 'FIXED')}
                 className="w-full px-3 py-2 border border-[var(--border)] rounded-lg text-sm">
                 <option value="">بدون خصم</option>
@@ -309,7 +309,7 @@ export function InvoiceForm({
               </select>
             </div>
             <div>
-              <label className="block text-xs font-medium text-[var(--text-secondary)] mb-1">قيمة الخصم</label>
+              <label className="block text-xs font-medium text-[var(--text-secondary)] mb-1">قيمة الخصم <span className="text-gray-400 text-xs font-normal">(اختياري)</span></label>
               <input type="number" min="0" value={discountValue}
                 onChange={e => setDiscountValue(parseFloat(e.target.value) || 0)}
                 disabled={!discountType}
@@ -322,14 +322,14 @@ export function InvoiceForm({
                 className="w-full px-3 py-2 border border-[var(--border)] rounded-lg text-sm" dir="ltr" />
             </div>
             <div>
-              <label className="block text-xs font-medium text-[var(--text-secondary)] mb-1">تغطية التأمين (%)</label>
+              <label className="block text-xs font-medium text-[var(--text-secondary)] mb-1">تغطية التأمين (%) <span className="text-gray-400 text-xs font-normal">(اختياري)</span></label>
               <input type="number" min="0" max="100" value={insuranceCoverage}
                 onChange={e => setInsuranceCoverage(parseFloat(e.target.value) || 0)}
                 className="w-full px-3 py-2 border border-[var(--border)] rounded-lg text-sm" dir="ltr" />
             </div>
           </div>
           <div>
-            <label className="block text-xs font-medium text-[var(--text-secondary)] mb-1">ملاحظات</label>
+            <label className="block text-xs font-medium text-[var(--text-secondary)] mb-1">ملاحظات <span className="text-gray-400 text-xs font-normal">(اختياري)</span></label>
             <textarea value={notes} onChange={e => setNotes(e.target.value)}
               rows={2} className="w-full px-3 py-2 border border-[var(--border)] rounded-lg text-sm resize-none" placeholder="ملاحظات إضافية..." />
           </div>

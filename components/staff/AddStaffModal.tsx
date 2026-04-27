@@ -110,7 +110,7 @@ export function AddStaffModal({ open, onOpenChange, onSuccess }: AddStaffModalPr
     setFieldErrors({})
 
     // Basic client-side validation
-    if (!name || !nameAr || !email || !password || !confirmPassword) {
+    if (!name || !nameAr || !phone || !password || !confirmPassword) {
       setError('يرجى ملء جميع الحقول المطلوبة')
       return
     }
@@ -198,8 +198,8 @@ export function AddStaffModal({ open, onOpenChange, onSuccess }: AddStaffModalPr
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               <FormField label="Full Name (EN) *" value={name} onChange={setName} dir="ltr" error={fieldErrors.name} placeholder="John Doe" />
               <FormField label="الاسم الكامل (عربي) *" value={nameAr} onChange={setNameAr} error={fieldErrors.nameAr} placeholder="جون دو" />
-              <FormField label="البريد الإلكتروني *" value={email} onChange={setEmail} dir="ltr" type="email" error={fieldErrors.email} placeholder="staff@clinic.com" />
-              <FormField label="رقم الهاتف" value={phone} onChange={setPhone} dir="ltr" error={fieldErrors.phone} placeholder="0512345678" />
+              <FormField label="البريد الإلكتروني (اختياري)" value={email} onChange={setEmail} dir="ltr" type="email" error={fieldErrors.email} placeholder="staff@clinic.com" />
+              <FormField label="رقم الهاتف *" value={phone} onChange={setPhone} dir="ltr" error={fieldErrors.phone} placeholder="0512345678" />
               <div className="md:col-span-2">
                 <label className="block text-xs font-medium text-[var(--text-secondary)] mb-1.5">الدور *</label>
                 <div className="flex flex-wrap gap-2">
@@ -232,10 +232,10 @@ export function AddStaffModal({ open, onOpenChange, onSuccess }: AddStaffModalPr
                 المعلومات المهنية
               </h3>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                <FormField label="Specialization (EN)" value={specialization} onChange={setSpecialization} dir="ltr" placeholder="Cardiology" />
-                <FormField label="التخصص (عربي)" value={specializationAr} onChange={setSpecializationAr} placeholder="أمراض القلب" />
+                <FormField label="Specialization (EN) (اختياري)" value={specialization} onChange={setSpecialization} dir="ltr" placeholder="Cardiology" />
+                <FormField label="التخصص (عربي) (اختياري)" value={specializationAr} onChange={setSpecializationAr} placeholder="أمراض القلب" />
                 <FormField
-                  label="سنوات الخبرة"
+                  label="سنوات الخبرة (اختياري)"
                   value={yearsOfExperience}
                   onChange={setYearsOfExperience}
                   type="number"
@@ -243,7 +243,7 @@ export function AddStaffModal({ open, onOpenChange, onSuccess }: AddStaffModalPr
                   placeholder="5"
                 />
                 <FormField
-                  label="رسوم الاستشارة (ر.س)"
+                  label="رسوم الاستشارة (ر.س) (اختياري)"
                   value={consultationFee}
                   onChange={setConsultationFee}
                   type="number"
@@ -251,10 +251,10 @@ export function AddStaffModal({ open, onOpenChange, onSuccess }: AddStaffModalPr
                   placeholder="200"
                 />
                 <div className="md:col-span-2">
-                  <FormField label="Bio (EN)" value={bio} onChange={setBio} dir="ltr" multiline placeholder="Brief professional bio..." />
+                  <FormField label="Bio (EN) (اختياري)" value={bio} onChange={setBio} dir="ltr" multiline placeholder="Brief professional bio..." />
                 </div>
                 <div className="md:col-span-2">
-                  <FormField label="نبذة تعريفية (عربي)" value={bioAr} onChange={setBioAr} multiline placeholder="نبذة مختصرة عن الطبيب..." />
+                  <FormField label="نبذة تعريفية (عربي) (اختياري)" value={bioAr} onChange={setBioAr} multiline placeholder="نبذة مختصرة عن الطبيب..." />
                 </div>
               </div>
             </section>

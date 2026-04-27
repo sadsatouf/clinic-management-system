@@ -52,8 +52,8 @@ export const workingHoursSchema = z.object({
 export const staffSchema = z.object({
   name:              z.string().min(2).max(100),
   nameAr:            z.string().min(2).max(100),
-  email:             z.string().email(),
-  phone:             saudiPhone.optional(),
+  email:             z.string().email().optional().or(z.literal('')),
+  phone:             saudiPhone,
   role:              z.enum(['DOCTOR', 'RECEPTIONIST', 'NURSE', 'ADMIN']),
   specialization:    z.string().optional(),
   specializationAr:  z.string().optional(),

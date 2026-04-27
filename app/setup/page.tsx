@@ -20,6 +20,7 @@ const currencies = [
   { value: 'OMR', label: 'ريال عماني (OMR)' },
   { value: 'QAR', label: 'ريال قطري (QAR)' },
   { value: 'JOD', label: 'دينار أردني (JOD)' },
+  { value: 'SYP', label: 'ليرة سورية (SYP)' },
 ]
 
 const timezones = [
@@ -30,6 +31,7 @@ const timezones = [
   { value: 'Asia/Qatar', label: 'قطر (UTC+3)' },
   { value: 'Asia/Muscat', label: 'مسقط (UTC+4)' },
   { value: 'Asia/Amman', label: 'عمّان (UTC+3)' },
+  { value: 'Asia/Damascus', label: 'دمشق (UTC+3)' },
 ]
 
 /**

@@ -85,7 +85,7 @@ export function EditPatientModal({ patient, open, onOpenChange, onSuccess }: Edi
     setError('')
     setFieldErrors({})
 
-    if (!name || !nameAr || !phone) {
+    if (!nameAr || !phone) {
       setError('يرجى ملء جميع الحقول المطلوبة')
       return
     }
@@ -153,13 +153,13 @@ export function EditPatientModal({ patient, open, onOpenChange, onSuccess }: Edi
           <section>
             <SectionTitle num={1} label="المعلومات الشخصية" />
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-              <Field label="Full Name (EN) *" value={name} onChange={setName} dir="ltr" error={fieldErrors.name} />
-              <Field label="الاسم الكامل (عربي) *" value={nameAr} onChange={setNameAr} error={fieldErrors.nameAr} />
+              <Field label="Full Name (EN) (اختياري)" value={name} onChange={setName} dir="ltr" error={fieldErrors.name} />
+              <Field label="الاسم الكامل (عربي) *" value={nameAr} onChange={setNameAr} error={fieldErrors.nameAr} required />
               <Field label="رقم الهاتف *" value={phone} onChange={setPhone} dir="ltr" error={fieldErrors.phone} />
-              <Field label="البريد الإلكتروني" value={email} onChange={setEmail} dir="ltr" type="email" error={fieldErrors.email} />
-              <Field label="تاريخ الميلاد" value={dob} onChange={setDob} type="date" dir="ltr" />
+              <Field label="البريد الإلكتروني (اختياري)" value={email} onChange={setEmail} dir="ltr" type="email" error={fieldErrors.email} />
+              <Field label="تاريخ الميلاد (اختياري)" value={dob} onChange={setDob} type="date" dir="ltr" />
               <div>
-                <label className="block text-xs font-medium text-[var(--text-secondary)] mb-1.5">الجنس</label>
+                <label className="block text-xs font-medium text-[var(--text-secondary)] mb-1.5">الجنس <span className="text-red-500">*</span></label>
                 <div className="flex gap-2">
                   {genderOptions.map(g => (
                     <button key={g.value} type="button" onClick={() => setGender(g.value)}
@@ -170,9 +170,9 @@ export function EditPatientModal({ patient, open, onOpenChange, onSuccess }: Edi
                   ))}
                 </div>
               </div>
-              <Field label="رقم الهوية" value={nationalId} onChange={setNationalId} dir="ltr" error={fieldErrors.nationalId} />
+              <Field label="رقم الهوية (اختياري)" value={nationalId} onChange={setNationalId} dir="ltr" error={fieldErrors.nationalId} />
               <div>
-                <label className="block text-xs font-medium text-[var(--text-secondary)] mb-1.5">فصيلة الدم</label>
+                <label className="block text-xs font-medium text-[var(--text-secondary)] mb-1.5">فصيلة الدم <span className="text-gray-400 text-xs font-normal">(اختياري)</span></label>
                 <div className="flex flex-wrap gap-1.5">
                   {bloodTypeOptions.map(b => (
                     <button key={b.value} type="button" onClick={() => setBloodType(bloodType === b.value ? '' : b.value)}
@@ -192,7 +192,7 @@ export function EditPatientModal({ patient, open, onOpenChange, onSuccess }: Edi
             <div className="space-y-4">
               {/* Allergies */}
               <div>
-                <label className="block text-xs font-medium text-[var(--text-secondary)] mb-1.5">الحساسية</label>
+                <label className="block text-xs font-medium text-[var(--text-secondary)] mb-1.5">الحساسية <span className="text-gray-400 text-xs font-normal">(اختياري)</span></label>
                 <div className="flex flex-wrap gap-1.5 mb-2">
                   {allergies.map((a, i) => (
                     <span key={i} className="inline-flex items-center gap-1 px-2 py-1 bg-red-50 text-red-700 rounded-full text-xs font-medium">
@@ -213,7 +213,7 @@ export function EditPatientModal({ patient, open, onOpenChange, onSuccess }: Edi
 
               {/* Chronic Conditions */}
               <div>
-                <label className="block text-xs font-medium text-[var(--text-secondary)] mb-1.5">الأمراض المزمنة</label>
+                <label className="block text-xs font-medium text-[var(--text-secondary)] mb-1.5">الأمراض المزمنة <span className="text-gray-400 text-xs font-normal">(اختياري)</span></label>
                 <div className="flex flex-wrap gap-1.5 mb-2">
                   {chronicConditions.map((c, i) => (
                     <span key={i} className="inline-flex items-center gap-1 px-2 py-1 bg-amber-50 text-amber-700 rounded-full text-xs font-medium">
@@ -238,9 +238,9 @@ export function EditPatientModal({ patient, open, onOpenChange, onSuccess }: Edi
           <section>
             <SectionTitle num={3} label="جهة الاتصال في حالة الطوارئ" color="text-orange-600 bg-orange-50" />
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-              <Field label="الاسم" value={emergencyContactName} onChange={setEmergencyContactName} />
-              <Field label="رقم الهاتف" value={emergencyContactPhone} onChange={setEmergencyContactPhone} dir="ltr" />
-              <Field label="صلة القرابة" value={emergencyContactRelation} onChange={setEmergencyContactRelation} />
+              <Field label="الاسم (اختياري)" value={emergencyContactName} onChange={setEmergencyContactName} />
+              <Field label="رقم الهاتف (اختياري)" value={emergencyContactPhone} onChange={setEmergencyContactPhone} dir="ltr" />
+              <Field label="صلة القرابة (اختياري)" value={emergencyContactRelation} onChange={setEmergencyContactRelation} />
             </div>
           </section>
 

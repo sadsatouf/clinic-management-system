@@ -200,10 +200,27 @@ export function getBPCategory(
 // Financial Utilities
 // ═══════════════════════════════════════
 
+const currencySymbolMap: Record<string, string> = {
+  SAR: 'ر.س',
+  USD: '$',
+  AED: 'د.إ',
+  KWD: 'د.ك',
+  BHD: 'د.ب',
+  OMR: 'ر.ع',
+  QAR: 'ر.ق',
+  JOD: 'د.أ',
+  SYP: 'ل.س',
+}
+
+export function getCurrencySymbol(currency: string): string {
+  return currencySymbolMap[currency] || currency
+}
+
 export function formatCurrency(amount: number, currency: string = 'SAR', locale: Locale = 'en'): string {
+  const symbol = getCurrencySymbol(currency)
   if (locale === 'ar') {
     const formatted = amount.toLocaleString('ar-SA', { minimumFractionDigits: 2, maximumFractionDigits: 2 })
-    return `${formatted} ر.س`
+    return `${formatted} ${symbol}`
   }
   return `${currency} ${amount.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`
 }

@@ -11,7 +11,7 @@ export const setupSchema = z.object({
     .min(3, 'At least 3 characters')
     .max(50)
     .regex(/^[a-z0-9-]+$/, 'Only lowercase letters, numbers, hyphens'),
-  currency: z.enum(['SAR', 'USD', 'AED', 'KWD', 'BHD', 'OMR', 'QAR', 'JOD']),
+  currency: z.enum(['SAR', 'USD', 'AED', 'KWD', 'BHD', 'OMR', 'QAR', 'JOD', 'SYP']),
   timezone: z.string().min(1),
   adminName:   z.string().min(2).max(100),
   adminNameAr: z.string().min(2).max(100),

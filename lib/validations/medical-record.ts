@@ -36,7 +36,7 @@ export const medicalRecordSchema = z.object({
   doctorId: z.string().optional().nullable(),
   vitals: vitalsSchema.optional(),
   chiefComplaint: z.string().optional(),
-  chiefComplaintAr: z.string().optional(),
+  chiefComplaintAr: z.string().min(1, 'الشكوى مطلوبة'),
   historyOfPresentIllness: z.string().optional(),
   reviewOfSystems: z.record(z.string(), z.array(z.string())).optional(),
   diagnoses: z.array(diagnosisSchema).optional().default([]),

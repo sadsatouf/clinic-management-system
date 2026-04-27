@@ -1,6 +1,6 @@
 {
   "name": "clinic-management-system",
-  "version": "1.0.3",
+  "version": "1.0.4",
   "description": "Clinic Management System — Desktop Edition",
   "main": "build/electron/electron/main.js",
   "private": true,

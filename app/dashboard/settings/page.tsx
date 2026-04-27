@@ -170,10 +170,11 @@ export default function SettingsPage() {
                 <div>
                   <label className="block text-xs font-medium text-[var(--text-secondary)] mb-1">العملة الافتراضية</label>
                   <select className="w-full px-3 py-2 border border-[var(--border)] rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-[var(--primary)]">
-                    <option>SAR — ريال سعودي</option>
-                    <option>AED — درهم إماراتي</option>
-                    <option>KWD — دينار كويتي</option>
-                    <option>USD — دولار أمريكي</option>
+                    <option value="SAR">SAR — ريال سعودي</option>
+                    <option value="AED">AED — درهم إماراتي</option>
+                    <option value="KWD">KWD — دينار كويتي</option>
+                    <option value="USD">USD — دولار أمريكي</option>
+                    <option value="SYP">SYP — ليرة سورية</option>
                   </select>
                 </div>
                 <div>

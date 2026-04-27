@@ -446,7 +446,7 @@ export function MedicalRecordForm({
         <div className="card-header">
           <h3 className="text-sm font-semibold flex items-center gap-2">
             <span className="w-6 h-6 rounded-full bg-rose-50 text-rose-600 flex items-center justify-center text-xs font-bold">B</span>
-            <Heart size={14} /> العلامات الحيوية
+            <Heart size={14} /> العلامات الحيوية <span className="text-gray-400 text-xs font-normal">(اختياري)</span>
           </h3>
         </div>
         <div className="card-body">
@@ -454,7 +454,7 @@ export function MedicalRecordForm({
             {/* Blood Pressure */}
             <div className={cn('rounded-lg p-3 border-s-4 transition-colors',
               bpSystolic && bpDiastolic ? getBPStatus(Number(bpSystolic), Number(bpDiastolic)).color : 'border-gray-200')}>
-              <label className="block text-xs font-medium text-[var(--text-secondary)] mb-1">ضغط الدم</label>
+              <label className="block text-xs font-medium text-[var(--text-secondary)] mb-1">ضغط الدم <span className="text-gray-400 text-[10px] font-normal">(اختياري)</span></label>
               <div className="flex items-center gap-1">
                 <input type="number" min="60" max="250" value={bpSystolic} onChange={e => setBpSystolic(e.target.value)}
                   placeholder="120" className="w-full px-2 py-1.5 border border-[var(--border)] rounded text-sm text-center" dir="ltr" />
@@ -470,7 +470,7 @@ export function MedicalRecordForm({
             {/* Heart Rate */}
             <div className={cn('rounded-lg p-3 border-s-4 transition-colors',
               heartRate ? getHRStatus(Number(heartRate)).color : 'border-gray-200')}>
-              <label className="block text-xs font-medium text-[var(--text-secondary)] mb-1">معدل النبض</label>
+              <label className="block text-xs font-medium text-[var(--text-secondary)] mb-1">معدل النبض <span className="text-gray-400 text-[10px] font-normal">(اختياري)</span></label>
               <input type="number" min="30" max="250" value={heartRate} onChange={e => setHeartRate(e.target.value)}
                 placeholder="72" className="w-full px-2 py-1.5 border border-[var(--border)] rounded text-sm text-center" dir="ltr" />
               {heartRate && <span className="text-[10px] font-medium mt-1 block">{getHRStatus(Number(heartRate)).label} BPM</span>}
@@ -479,7 +479,7 @@ export function MedicalRecordForm({
             {/* Temperature */}
             <div className={cn('rounded-lg p-3 border-s-4 transition-colors',
               temp ? getTempStatus(Number(temp)).color : 'border-gray-200')}>
-              <label className="block text-xs font-medium text-[var(--text-secondary)] mb-1">الحرارة (°C)</label>
+              <label className="block text-xs font-medium text-[var(--text-secondary)] mb-1">الحرارة (°C) <span className="text-gray-400 text-[10px] font-normal">(اختياري)</span></label>
               <input type="number" min="35" max="42" step="0.1" value={temp} onChange={e => setTemp(e.target.value)}
                 placeholder="37.0" className="w-full px-2 py-1.5 border border-[var(--border)] rounded text-sm text-center" dir="ltr" />
               {temp && <span className="text-[10px] font-medium mt-1 block">{getTempStatus(Number(temp)).label}</span>}
@@ -488,7 +488,7 @@ export function MedicalRecordForm({
             {/* O2 Saturation */}
             <div className={cn('rounded-lg p-3 border-s-4 transition-colors',
               o2sat ? getO2Status(Number(o2sat)).color : 'border-gray-200')}>
-              <label className="block text-xs font-medium text-[var(--text-secondary)] mb-1">تشبع الأكسجين (%)</label>
+              <label className="block text-xs font-medium text-[var(--text-secondary)] mb-1">تشبع الأكسجين (%) <span className="text-gray-400 text-[10px] font-normal">(اختياري)</span></label>
               <input type="number" min="50" max="100" value={o2sat} onChange={e => setO2sat(e.target.value)}
                 placeholder="98" className="w-full px-2 py-1.5 border border-[var(--border)] rounded text-sm text-center" dir="ltr" />
               {o2sat && <span className="text-[10px] font-medium mt-1 block">{getO2Status(Number(o2sat)).label}</span>}
@@ -496,14 +496,14 @@ export function MedicalRecordForm({
 
             {/* Weight */}
             <div className="rounded-lg p-3 border-s-4 border-gray-200">
-              <label className="block text-xs font-medium text-[var(--text-secondary)] mb-1">الوزن (كغ)</label>
+              <label className="block text-xs font-medium text-[var(--text-secondary)] mb-1">الوزن (كغ) <span className="text-gray-400 text-[10px] font-normal">(اختياري)</span></label>
               <input type="number" min="1" max="500" step="0.1" value={weight} onChange={e => setWeight(e.target.value)}
                 placeholder="70" className="w-full px-2 py-1.5 border border-[var(--border)] rounded text-sm text-center" dir="ltr" />
             </div>
 
             {/* Height */}
             <div className="rounded-lg p-3 border-s-4 border-gray-200">
-              <label className="block text-xs font-medium text-[var(--text-secondary)] mb-1">الطول (سم)</label>
+              <label className="block text-xs font-medium text-[var(--text-secondary)] mb-1">الطول (سم) <span className="text-gray-400 text-[10px] font-normal">(اختياري)</span></label>
               <input type="number" min="30" max="250" value={height} onChange={e => setHeight(e.target.value)}
                 placeholder="170" className="w-full px-2 py-1.5 border border-[var(--border)] rounded text-sm text-center" dir="ltr" />
             </div>
@@ -539,19 +539,19 @@ export function MedicalRecordForm({
         </div>
         <div className="card-body space-y-4">
           <div>
-            <label className="block text-sm font-medium text-[var(--text-primary)] mb-1.5">الشكوى الرئيسية (عربي)</label>
+            <label className="block text-sm font-medium text-[var(--text-primary)] mb-1.5">الشكوى الرئيسية (عربي) <span className="text-red-500">*</span></label>
             <input value={chiefComplaintAr} onChange={e => setChiefComplaintAr(e.target.value)}
               placeholder="صف الشكوى الرئيسية للمريض..."
               className="w-full px-4 py-2.5 border border-[var(--border)] rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-[var(--primary)]" />
           </div>
           <div>
-            <label className="block text-sm font-medium text-[var(--text-primary)] mb-1.5">Chief Complaint (EN)</label>
+            <label className="block text-sm font-medium text-[var(--text-primary)] mb-1.5">Chief Complaint (EN) <span className="text-gray-400 text-xs font-normal">(اختياري)</span></label>
             <input value={chiefComplaint} onChange={e => setChiefComplaint(e.target.value)}
               placeholder="Describe the chief complaint..."
               className="w-full px-4 py-2.5 border border-[var(--border)] rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-[var(--primary)]" dir="ltr" />
           </div>
           <div>
-            <label className="block text-sm font-medium text-[var(--text-primary)] mb-1.5">تاريخ المرض الحالي</label>
+            <label className="block text-sm font-medium text-[var(--text-primary)] mb-1.5">تاريخ المرض الحالي <span className="text-gray-400 text-xs font-normal">(اختياري)</span></label>
             <textarea value={historyOfPresentIllness} onChange={e => setHistoryOfPresentIllness(e.target.value)}
               rows={3} placeholder="اوصف تطور المرض الحالي..."
               className="w-full px-4 py-2.5 border border-[var(--border)] rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-[var(--primary)] resize-none" />
@@ -600,7 +600,7 @@ export function MedicalRecordForm({
         <div className="card-header">
           <h3 className="text-sm font-semibold flex items-center gap-2">
             <span className="w-6 h-6 rounded-full bg-indigo-50 text-indigo-600 flex items-center justify-center text-xs font-bold">E</span>
-            <Stethoscope size={14} /> التشخيص
+            <Stethoscope size={14} /> التشخيص <span className="text-gray-400 text-xs font-normal">(اختياري)</span>
           </h3>
         </div>
         <div className="card-body space-y-4">
@@ -676,13 +676,13 @@ export function MedicalRecordForm({
         </div>
         <div className="card-body space-y-4">
           <div>
-            <label className="block text-sm font-medium text-[var(--text-primary)] mb-1.5">ملاحظات سريرية</label>
+            <label className="block text-sm font-medium text-[var(--text-primary)] mb-1.5">ملاحظات سريرية <span className="text-gray-400 text-xs font-normal">(اختياري)</span></label>
             <textarea value={clinicalNotes} onChange={e => setClinicalNotes(e.target.value)}
               rows={3} placeholder="ملاحظات سريرية إضافية..."
               className="w-full px-4 py-2.5 border border-[var(--border)] rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-[var(--primary)] resize-none" />
           </div>
           <div>
-            <label className="block text-sm font-medium text-[var(--text-primary)] mb-1.5">الإجراءات المنفذة</label>
+            <label className="block text-sm font-medium text-[var(--text-primary)] mb-1.5">الإجراءات المنفذة <span className="text-gray-400 text-xs font-normal">(اختياري)</span></label>
             <div className="flex gap-2">
               <input value={procedureInput} onChange={e => setProcedureInput(e.target.value)}
                 onKeyDown={e => { if (e.key === 'Enter') { e.preventDefault(); addProcedure() } }}
@@ -776,18 +776,18 @@ export function MedicalRecordForm({
         <div className="card-body space-y-4">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <div>
-              <label className="block text-xs font-medium text-[var(--text-secondary)] mb-1">تاريخ الموعد القادم</label>
+              <label className="block text-xs font-medium text-[var(--text-secondary)] mb-1">تاريخ الموعد القادم <span className="text-gray-400 text-[10px] font-normal">(اختياري)</span></label>
               <input type="date" value={followUpDate} onChange={e => setFollowUpDate(e.target.value)}
                 className="w-full px-3 py-2 border border-[var(--border)] rounded-lg text-sm" dir="ltr" />
             </div>
             <div>
-              <label className="block text-xs font-medium text-[var(--text-secondary)] mb-1">ملاحظات المتابعة</label>
+              <label className="block text-xs font-medium text-[var(--text-secondary)] mb-1">ملاحظات المتابعة <span className="text-gray-400 text-[10px] font-normal">(اختياري)</span></label>
               <input value={followUpNotes} onChange={e => setFollowUpNotes(e.target.value)}
                 placeholder="ملاحظات المتابعة..." className="w-full px-3 py-2 border border-[var(--border)] rounded-lg text-sm" />
             </div>
           </div>
           <div>
-            <label className="block text-xs font-medium text-[var(--text-secondary)] mb-1">تعليمات الرعاية المنزلية</label>
+            <label className="block text-xs font-medium text-[var(--text-secondary)] mb-1">تعليمات الرعاية المنزلية <span className="text-gray-400 text-[10px] font-normal">(اختياري)</span></label>
             <textarea value={homeCareInstructionsAr} onChange={e => setHomeCareInstructionsAr(e.target.value)}
               rows={2} placeholder="تعليمات للمريض في المنزل..."
               className="w-full px-4 py-2.5 border border-[var(--border)] rounded-lg text-sm resize-none" />

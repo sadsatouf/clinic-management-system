@@ -12,7 +12,7 @@ export const clinicSettingsSchema = z.object({
   address:         z.string().optional(),
   addressAr:       z.string().optional(),
   licenseNumber:   z.string().optional(),
-  defaultCurrency: z.enum(['SAR', 'USD', 'AED', 'KWD', 'BHD', 'OMR', 'QAR', 'JOD']),
+  defaultCurrency: z.enum(['SAR', 'USD', 'AED', 'KWD', 'BHD', 'OMR', 'QAR', 'JOD', 'SYP']),
   taxRate:         z.number().min(0).max(100),
   timezone:        z.string(),
 })

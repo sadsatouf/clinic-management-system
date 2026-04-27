@@ -3,8 +3,9 @@ import { z } from 'zod'
 export const patientSchema = z.object({
   name: z
     .string()
-    .min(2, 'Name must be at least 2 characters')
-    .max(100, 'Name cannot exceed 100 characters'),
+    .max(100, 'Name cannot exceed 100 characters')
+    .optional()
+    .or(z.literal('')),
   nameAr: z
     .string()
     .min(2, 'الاسم يجب أن يكون حرفين على الأقل')
@@ -20,7 +21,7 @@ export const patientSchema = z.object({
       },
       { message: 'Date of birth must be in the past' }
     ),
-  gender: z.enum(['MALE', 'FEMALE']).optional(),
+  gender: z.enum(['MALE', 'FEMALE'], { required_error: 'الجنس مطلوب' }),
   phone: z
     .string()
     .min(1, 'Phone number is required')

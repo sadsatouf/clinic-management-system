@@ -169,7 +169,7 @@ export default function NewAppointmentPage() {
 
           {/* Appointment Type */}
           <div>
-            <label className="block text-sm font-medium text-[var(--text-primary)] mb-1.5">نوع الموعد</label>
+            <label className="block text-sm font-medium text-[var(--text-primary)] mb-1.5">نوع الموعد <span className="text-gray-400 text-xs font-normal">(اختياري)</span></label>
             <div className="flex flex-wrap gap-2">
               {appointmentTypes.map(t => (
                 <button
@@ -192,7 +192,7 @@ export default function NewAppointmentPage() {
 
           {/* Duration */}
           <div>
-            <label className="block text-sm font-medium text-[var(--text-primary)] mb-1.5">المدة</label>
+            <label className="block text-sm font-medium text-[var(--text-primary)] mb-1.5">المدة <span className="text-gray-400 text-xs font-normal">(اختياري)</span></label>
             <div className="flex flex-wrap gap-2">
               {durations.map(d => (
                 <button
@@ -287,7 +287,7 @@ export default function NewAppointmentPage() {
         <div className="card-body space-y-4">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <div>
-              <label className="block text-sm font-medium text-[var(--text-primary)] mb-1.5">الشكوى الرئيسية (عربي)</label>
+              <label className="block text-sm font-medium text-[var(--text-primary)] mb-1.5">الشكوى الرئيسية (عربي) <span className="text-gray-400 text-xs font-normal">(اختياري)</span></label>
               <textarea
                 value={chiefComplaintAr}
                 onChange={e => setChiefComplaintAr(e.target.value)}
@@ -297,7 +297,7 @@ export default function NewAppointmentPage() {
               />
             </div>
             <div>
-              <label className="block text-sm font-medium text-[var(--text-primary)] mb-1.5">Chief Complaint (EN)</label>
+              <label className="block text-sm font-medium text-[var(--text-primary)] mb-1.5">Chief Complaint (EN) <span className="text-gray-400 text-xs font-normal">(اختياري)</span></label>
               <textarea
                 value={chiefComplaint}
                 onChange={e => setChiefComplaint(e.target.value)}
@@ -309,7 +309,7 @@ export default function NewAppointmentPage() {
             </div>
           </div>
           <div>
-            <label className="block text-sm font-medium text-[var(--text-primary)] mb-1.5">ملاحظات</label>
+            <label className="block text-sm font-medium text-[var(--text-primary)] mb-1.5">ملاحظات <span className="text-gray-400 text-xs font-normal">(اختياري)</span></label>
             <textarea
               value={notes}
               onChange={e => setNotes(e.target.value)}

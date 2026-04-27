@@ -84,22 +84,22 @@ export default function NewPatientPage() {
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <div>
-              <label className="block text-xs font-medium text-[var(--text-secondary)] mb-1">الاسم الكامل (عربي) *</label>
+              <label className="block text-xs font-medium text-[var(--text-secondary)] mb-1">الاسم الكامل (عربي) <span className="text-red-500">*</span></label>
               <input {...register('nameAr')} className={inputClass(!!errors.nameAr)} placeholder="أدخل الاسم بالعربي" />
               {errors.nameAr && <p className="text-xs text-red-500 mt-1">{errors.nameAr.message}</p>}
             </div>
             <div>
-              <label className="block text-xs font-medium text-[var(--text-secondary)] mb-1">Full Name (English) *</label>
+              <label className="block text-xs font-medium text-[var(--text-secondary)] mb-1">Full Name (English) <span className="text-gray-400 text-xs font-normal">(اختياري)</span></label>
               <input {...register('name')} className={inputClass(!!errors.name)} placeholder="Enter full name" dir="ltr" />
               {errors.name && <p className="text-xs text-red-500 mt-1">{errors.name.message}</p>}
             </div>
             <div>
-              <label className="block text-xs font-medium text-[var(--text-secondary)] mb-1">تاريخ الميلاد</label>
+              <label className="block text-xs font-medium text-[var(--text-secondary)] mb-1">تاريخ الميلاد <span className="text-gray-400 text-xs font-normal">(اختياري)</span></label>
               <input type="date" {...register('dob')} className={inputClass(!!errors.dob)} dir="ltr" />
               {errors.dob && <p className="text-xs text-red-500 mt-1">{errors.dob.message}</p>}
             </div>
             <div>
-              <label className="block text-xs font-medium text-[var(--text-secondary)] mb-1">الجنس</label>
+              <label className="block text-xs font-medium text-[var(--text-secondary)] mb-1">الجنس <span className="text-red-500">*</span></label>
               <div className="flex gap-3 mt-1">
                 <label className="flex items-center gap-2 cursor-pointer">
                   <input type="radio" value="MALE" {...register('gender')} className="text-[var(--primary)]" />
@@ -112,12 +112,12 @@ export default function NewPatientPage() {
               </div>
             </div>
             <div>
-              <label className="block text-xs font-medium text-[var(--text-secondary)] mb-1">رقم الهوية / الإقامة</label>
+              <label className="block text-xs font-medium text-[var(--text-secondary)] mb-1">رقم الهوية / الإقامة <span className="text-gray-400 text-xs font-normal">(اختياري)</span></label>
               <input {...register('nationalId')} className={inputClass(!!errors.nationalId)} placeholder="1234567890" dir="ltr" maxLength={10} />
               {errors.nationalId && <p className="text-xs text-red-500 mt-1">{errors.nationalId.message}</p>}
             </div>
             <div>
-              <label className="block text-xs font-medium text-[var(--text-secondary)] mb-1">فصيلة الدم</label>
+              <label className="block text-xs font-medium text-[var(--text-secondary)] mb-1">فصيلة الدم <span className="text-gray-400 text-xs font-normal">(اختياري)</span></label>
               <select {...register('bloodType')} className={inputClass(false)}>
                 <option value="">اختر فصيلة الدم</option>
                 {Object.entries({ A_POS: 'A+', A_NEG: 'A-', B_POS: 'B+', B_NEG: 'B-', AB_POS: 'AB+', AB_NEG: 'AB-', O_POS: 'O+', O_NEG: 'O-' }).map(([val, label]) => (
@@ -136,12 +136,12 @@ export default function NewPatientPage() {
           </h2>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <div>
-              <label className="block text-xs font-medium text-[var(--text-secondary)] mb-1">الهاتف *</label>
+              <label className="block text-xs font-medium text-[var(--text-secondary)] mb-1">الهاتف <span className="text-red-500">*</span></label>
               <input {...register('phone')} className={inputClass(!!errors.phone)} placeholder="+966501234567" dir="ltr" />
               {errors.phone && <p className="text-xs text-red-500 mt-1">{errors.phone.message}</p>}
             </div>
             <div>
-              <label className="block text-xs font-medium text-[var(--text-secondary)] mb-1">البريد الإلكتروني</label>
+              <label className="block text-xs font-medium text-[var(--text-secondary)] mb-1">البريد الإلكتروني <span className="text-gray-400 text-xs font-normal">(اختياري)</span></label>
               <input type="email" {...register('email')} className={inputClass(!!errors.email)} placeholder="email@example.com" dir="ltr" />
               {errors.email && <p className="text-xs text-red-500 mt-1">{errors.email.message}</p>}
             </div>
@@ -158,7 +158,7 @@ export default function NewPatientPage() {
           <div className="space-y-4">
             {/* Allergies */}
             <div>
-              <label className="block text-xs font-medium text-[var(--text-secondary)] mb-1">الحساسية</label>
+              <label className="block text-xs font-medium text-[var(--text-secondary)] mb-1">الحساسية <span className="text-gray-400 text-xs font-normal">(اختياري)</span></label>
               <div className="flex flex-wrap gap-2 mb-2">
                 {allergies.map((a, i) => (
                   <span key={i} className="inline-flex items-center gap-1 px-2.5 py-1 bg-red-50 text-red-700 rounded-full text-xs font-medium">
@@ -180,7 +180,7 @@ export default function NewPatientPage() {
 
             {/* Chronic Conditions */}
             <div>
-              <label className="block text-xs font-medium text-[var(--text-secondary)] mb-1">الأمراض المزمنة</label>
+              <label className="block text-xs font-medium text-[var(--text-secondary)] mb-1">الأمراض المزمنة <span className="text-gray-400 text-xs font-normal">(اختياري)</span></label>
               <div className="flex flex-wrap gap-2 mb-2">
                 {chronicConditions.map((c, i) => (
                   <span key={i} className="inline-flex items-center gap-1 px-2.5 py-1 bg-amber-50 text-amber-700 rounded-full text-xs font-medium">
@@ -201,7 +201,7 @@ export default function NewPatientPage() {
             </div>
 
             <div>
-              <label className="block text-xs font-medium text-[var(--text-secondary)] mb-1">ملاحظات</label>
+              <label className="block text-xs font-medium text-[var(--text-secondary)] mb-1">ملاحظات <span className="text-gray-400 text-xs font-normal">(اختياري)</span></label>
               <textarea {...register('notes')} className={inputClass(false)} rows={2} placeholder="ملاحظات إضافية..." />
             </div>
           </div>
@@ -215,15 +215,15 @@ export default function NewPatientPage() {
           </h2>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
             <div>
-              <label className="block text-xs font-medium text-[var(--text-secondary)] mb-1">الاسم</label>
+              <label className="block text-xs font-medium text-[var(--text-secondary)] mb-1">الاسم <span className="text-gray-400 text-xs font-normal">(اختياري)</span></label>
               <input {...register('emergencyContactName')} className={inputClass(false)} placeholder="اسم جهة الطوارئ" />
             </div>
             <div>
-              <label className="block text-xs font-medium text-[var(--text-secondary)] mb-1">الهاتف</label>
+              <label className="block text-xs font-medium text-[var(--text-secondary)] mb-1">الهاتف <span className="text-gray-400 text-xs font-normal">(اختياري)</span></label>
               <input {...register('emergencyContactPhone')} className={inputClass(false)} placeholder="+966..." dir="ltr" />
             </div>
             <div>
-              <label className="block text-xs font-medium text-[var(--text-secondary)] mb-1">صلة القرابة</label>
+              <label className="block text-xs font-medium text-[var(--text-secondary)] mb-1">صلة القرابة <span className="text-gray-400 text-xs font-normal">(اختياري)</span></label>
               <select {...register('emergencyContactRelation')} className={inputClass(false)}>
                 <option value="">اختر</option>
                 <option value="parent">والد/والدة</option>

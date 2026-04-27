@@ -35,8 +35,9 @@ export const appointmentSchema = z.object({
     .number()
     .refine(val => [15, 30, 45, 60, 90, 120].includes(val), {
       message: 'Duration must be 15, 30, 45, 60, 90, or 120 minutes',
-    }),
-  type: z.enum(['CONSULTATION', 'FOLLOW_UP', 'PROCEDURE', 'EMERGENCY', 'CHECKUP']),
+    })
+    .optional(),
+  type: z.enum(['CONSULTATION', 'FOLLOW_UP', 'PROCEDURE', 'EMERGENCY', 'CHECKUP']).optional(),
   chiefComplaint: z.string().optional(),
   chiefComplaintAr: z.string().optional(),
   notes: z.string().optional(),
